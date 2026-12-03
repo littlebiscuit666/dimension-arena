@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>维度竞技场 — 可变角度投影战斗原型</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="canvas-host"></div>
+
+    <div id="hud">
+      <div id="debug-panel" class="panel">
+        <h1>维度竞技场 <small>可变角度投影原型</small></h1>
+        <div class="row"><span class="k">维度</span><span id="hud-dim" class="v dim-3d">3D · 透视</span></div>
+        <div class="row"><span class="k">投影角度</span><span id="hud-angle" class="v mono">θ 0° · 跟随摄像机</span></div>
+        <div class="row"><span class="k">坐标</span><span id="hud-pos" class="v mono">x 0.00  y 0.00  z 0.00</span></div>
+        <div class="row"><span class="k">投影坐标</span><span id="hud-uvw" class="v mono">u 0.00  w 0.00</span></div>
+        <div class="row"><span class="k">FPS</span><span id="hud-fps" class="v mono">--</span></div>
+        <div class="row"><span class="k">敌人</span><span id="hud-enemies" class="v mono">存活 5 / 5</span></div>
+        <div class="row"><span class="k">构成</span><span id="hud-types" class="v mono">-</span></div>
+        <div class="row"><span class="k">生命</span><span class="bar"><span id="hud-hp-fill"></span></span><span id="hud-hp" class="v mono">100 / 100</span></div>
+        <div class="row"><span class="k">上次挥击命中</span><span id="hud-hits" class="v mono">0</span></div>
+        <div class="row"><span class="k">上次格挡 / 累计</span><span id="hud-blocks" class="v mono">0 / 0</span></div>
+        <div class="row"><span class="k">累计多重命中</span><span id="hud-multi" class="v mono">0 次</span></div>
+        <label class="check"><input type="checkbox" id="chk-debug" checked /> 调试显示：碰撞体 / 投影区域</label>
+        <div class="legend"><span><i class="sw red"></i>攻击区域</span><span><i class="sw yellow"></i>防御区域</span></div>
+        <button id="btn-reset" class="btn">重置战斗 (R)</button>
+      </div>
+
+      <div id="tip-panel" class="panel is-3d"></div>
+
+      <div id="controls" class="panel">
+        <b>WASD</b> 移动 <i>·</i> <b>空格</b> 跳跃 <i>·</i> <b>鼠标</b> 瞄准 <i>·</i> <b>左键</b> 攻击
+        <i>·</i> <b>右键拖动</b> 旋转摄像机 <i>·</i> <b>Q</b> 切换维度 <i>·</i> <b>R</b> 重置
+      </div>
+
+      <div id="vignette"></div>
+      <div id="dim-flash"></div>
+      <div id="float-layer"></div>
+
+      <div id="overlay" class="hidden">
+        <div id="overlay-text"></div>
+        <button id="btn-again" class="btn">再来一局 (R)</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
