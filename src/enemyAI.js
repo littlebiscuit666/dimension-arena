@@ -26,7 +26,8 @@ export function updateEnemy(e, game, dt) {
 
     case 'windup':
       e.timer -= dt;
-      turnTo = aimYaw; // 蓄力中持续转向玩家
+      // 蓄力中转向玩家；区域攻击在出手前 lockTime 内锁定方向，给玩家明确的闪避窗口
+      if (!(def.lockTime > 0) || e.timer > def.lockTime) turnTo = aimYaw;
       if (e.timer <= 0) {
         if (def.active) {
           e.state = 'active';

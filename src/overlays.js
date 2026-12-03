@@ -4,12 +4,17 @@ import { laneRange, shieldRegion, shieldShadow, spearRegion, spearShadow, fanReg
 
 const PLANE_W = 40, PLANE_H = 8;
 
-// 扇形楔体几何：顶点在原点，沿 local +Z（朝向）展开
+// 扇形楔体几何：顶点在原点，沿 local +Z（朝向）展开（非索引，逐三角形输出）
 function wedgeGeometry(radius, halfAngle, segments = 28) {
-  const pos = [0, 0, 0];
-  for (let i = 0; i <= segments; i++) {
+  const pos = [];
+  const arc = (i) => {
     const a = -halfAngle + (2 * halfAngle * i) / segments;
     pos.push(Math.sin(a) * radius, 0, Math.cos(a) * radius);
+  };
+  for (let i = 0; i < segments; i++) {
+    pos.push(0, 0, 0);
+    arc(i);
+    arc(i + 1);
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));

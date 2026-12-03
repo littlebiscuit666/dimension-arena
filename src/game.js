@@ -13,11 +13,13 @@ import { resolveShieldedAttack } from './combatGeometry.js';
 const P = CONFIG.player;
 const ATTACK_FX_TIME = 0.18;
 const DEATH_TIME = 0.35;
-// 敌人刷新点；小兵分布在不同的纵深位置
+// 敌人刷新点；小兵分布在不同的纵深位置，三种特殊敌人各一个
 const ENEMY_SPAWNS = [
   { type: 'grunt', x: -8, z: -12 }, { type: 'grunt', x: 10, z: -9 }, { type: 'grunt', x: 12, z: -3 },
   { type: 'grunt', x: -11, z: 4 }, { type: 'grunt', x: 6, z: 11 },
   { type: 'knight', x: -15, z: -3 },
+  { type: 'lancer', x: 15, z: 0 },
+  { type: 'behemoth', x: 0, z: -17 },
 ];
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 const { lerp, clamp } = THREE.MathUtils;
